@@ -1,0 +1,156 @@
+.seleccion-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  padding: 2rem 0;
+}
+
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3/4;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-radius: 20px;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Cara FRONTAL - Regalo */
+.flip-card-front {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+  border: 4px solid #e2e8f0;
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.1),
+    inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+.gift-icon {
+  font-size: 5rem;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(8px); }
+  60% { transform: translateY(3px); }
+}
+
+/* Cara TRASERA - Texto legible */
+.flip-card-back {
+  background: linear-gradient(145deg, #7db4f3 0%, #610596 100%);
+  color: white;
+  transform: rotateY(180deg);
+  box-shadow: 
+    0 20px 40px rgba(93, 158, 231, 0.4),
+    inset 0 2px 8px rgba(255,255,255,0.3);
+}
+
+.gift-text {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  letter-spacing: 0.5px;
+  max-height: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.counter {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  color: #64748b;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .flip-card {
+    height: 160px;
+  }
+  
+}
+
+.gift-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+  animation: bounce 2s infinite;
+}
+
+.gift-text-span{
+font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  color:rgb(0, 0, 0);
+  letter-spacing: 0.5px;
+  max-height: 100%;
+  padding: 1rem;
+  text-align: center;
+}
